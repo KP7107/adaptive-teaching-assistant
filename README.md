@@ -104,3 +104,23 @@ The `/ask` modes are `explain`, `solve`, `quiz`, and `ideagen`. Bloom levels are
 
 Risk estimates use a small illustrative training dataset and are intended for demonstration. Validate the model with representative learner data before using it for decisions. PDF retrieval uses extracted text, so scanned pages may require OCR before ingestion.
 
+## Portfolio demo
+
+1. Start the backend and Streamlit interface using the commands above.
+2. Upload a short lecture PDF and confirm the indexed chunk count.
+3. Ask a question about the lecture with PDF grounding enabled. Expand the citations to show the source page.
+4. Change the student signals, assess risk, and show how the recommended Bloom level changes.
+5. Switch to Quiz mode to generate a practice quiz from the same material.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The interface cannot reach the backend | Start FastAPI first and confirm `http://127.0.0.1:8000/health` responds. The interface uses port 8000 by default. |
+| Port 8000 is already in use | Stop the earlier backend with Ctrl+C in its terminal before starting another instance. |
+| Generation returns HTTP 502 | Check that the configured Gemini or Groq model ID is available to your account and the corresponding API key is set in `.env`. Restart the backend after changes. |
+| A PDF produces no useful citations | Confirm the PDF contains selectable text and that the question uses terms from the lecture. Run OCR on scanned pages before uploading. |
+| A module cannot be imported | Activate `.venv` in the terminal running the command and reinstall with `python -m pip install -r requirements.txt`. Run commands from the repository root. |
+
+For a portfolio deployment, evaluate retrieval quality with representative course materials and validate the risk model on suitable learner data.
+

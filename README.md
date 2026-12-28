@@ -1,34 +1,20 @@
 # Adaptive Teaching Assistant
 
-An AI-powered teaching assistant built with **FastAPI**, **Streamlit**, **TF-IDF RAG**, multi-agent Bloom's Taxonomy prompting, and a **scikit-learn** logistic regression student risk forecaster.
+Multi-agent teaching assistant built with FastAPI and Streamlit, featuring RAG grounding (TF-IDF retrieval with lifespan startup reload), Bloom's Taxonomy agent modes, LLM routing/fallback, and student risk analytics.
 
-## Project Structure
+## UI Preview
 
-- `backend/main.py` — FastAPI app with `lifespan` startup RAG reload and endpoints (`/health`, `/ingest`, `/ask`, `/risk`)
-- `backend/rag.py` — PDF chunking and TF-IDF retrieval
-- `backend/agents.py` — Teaching modes (`explain`, `solve`, `quiz`, `ideagen`) adapted to Bloom's Taxonomy
-- `backend/risk.py` — Logistic regression risk tier & recommended Bloom level
-- `backend/llm_router.py` — LLM routing and fallback handling
-- `app.py` — Streamlit UI with PDF ingestion, risk sidebar, session history, and citations
+![Adaptive Teaching Assistant UI](assets/ui-demo.png)
 
-## Setup & Run (macOS)
+## Architecture
 
-1. Create and activate the virtual environment, then install dependencies:
-   - `python3 -m venv .venv`
-   - `source .venv/bin/activate`
-   - `pip install -r requirements.txt`
+```mermaid
+flowchart LR
+    U[Streamlit UI<br/>app.py] -->|HTTP| API[FastAPI Backend<br/>backend/main.py]
+    API --> RAG[RAG Engine<br/>backend/rag.py]
+    API --> AG[Bloom's Agents<br/>backend/agents.py]
+    API --> RK[Risk Model<br/>backend/risk.py]
+    API --> RT[LLM Router & Fallback<br/>backend/llm_router.py]
+    RT --> GEM[Gemini API]
+    RT --> GRQ[Groq API]
 
-2. Add your API keys to `.env` (never commit `.env`).
-
-3. Start the backend (Tab 1):
-   - `uvicorn backend.main:app --reload --port 8000`
-
-4. Start the frontend (Tab 2):
-   - `streamlit run app.py`
-
-## API Endpoints
-
-- `GET /health` — Service status and indexed chunk count
-- `POST /ingest` — Upload and index course PDFs
-- `POST /ask` — Generate a mode- and Bloom-adapted response with optional RAG citations
-- `POST /risk` — Predict student risk tier and recommended Bloom level

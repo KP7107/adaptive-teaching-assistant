@@ -124,3 +124,5 @@ Risk estimates use a small illustrative training dataset and are intended for de
 
 For a portfolio deployment, evaluate retrieval quality with representative course materials and validate the risk model on suitable learner data.
 
+See the [changelog](CHANGELOG.md) for a summary of project features and limitations.
+

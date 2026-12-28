@@ -1,0 +1,11 @@
+fastapi[standard]
+uvicorn
+streamlit
+pydantic
+python-dotenv
+google-genai
+groq
+scikit-learn
+numpy
+pypdf
+gTTS

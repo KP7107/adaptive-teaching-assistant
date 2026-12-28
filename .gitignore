@@ -1,0 +1,22 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data & logs
+data/uploads/*.pdf
+*.log
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
